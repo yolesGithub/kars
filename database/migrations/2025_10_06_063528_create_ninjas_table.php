@@ -16,7 +16,8 @@ return new class extends Migration
             $table->timestamps();
             $table->string('name');
             $table->integer('skill');
-            $table->text('bio');
+            $table->text('bio');            
+            $table->string('image')->nullable();
             $table->foreignId('dojo_id')->constrained()->onDelete('cascade');
         });
     }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ninja Network</title>
+  <title>Kars</title>
 
   @vite('resources/css/app.css')
 </head>
@@ -16,12 +16,12 @@
 
   <header>
     <nav>
-      <h1>Ninja Network</h1>
+      <h1>Kars Center</h1>
       <a href="{{ route('ninjas.index') }}"> 
-        All Ninjas
+        All Listings
       </a>
       <a href="{{ route('ninjas.create') }}">
-        Create New Ninja
+        Create New Listing
       </a>
     </nav>
   </header>

@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Ninja;
 use App\Models\Dojo;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
+
 
 class NinjaController extends Controller
 {
@@ -15,40 +18,43 @@ class NinjaController extends Controller
       return view('ninjas.index', ['ninjas' => $ninjas]);
     }
 
-    public function show(Ninja $ninja) {
-      // route --> /ninjas/{id}
-      $ninja->load('dojo');
-
-      return view('ninjas.show', ['ninja' => $ninja]);
-    }
-
     public function create() {
       $dojos = Dojo::all();
-
-      return view('ninjas.create', ["dojos" => $dojos]);
+      return view('ninjas.create', ['dojos' => $dojos]);
     }
 
     public function store(Request $request) {
-      // --> /ninjas/ (POST)
-      $validated = $request->validate([
+      $data = $request->validate([
         'name' => 'required|string|max:255',
-        'skill' => 'required|integer|min:0|max:100',
-        'bio' => 'required|string|min:20|max:1000',
+        'skill' => 'required|numeric', // interpreted as price
+        'bio' => 'required|string',
         'dojo_id' => 'required|exists:dojos,id',
+        'image' => 'nullable|image|max:2048'
       ]);
 
-      Ninja::create($validated);
+      // handle image upload
+      if ($request->hasFile('image')) {
+        $path = $request->file('image')->store('images', 'public');
+        $data['image'] = $path;
+      }
 
-      return redirect()->route('ninjas.index')->with('success', 'Ninja Created!');
+      Ninja::create($data);
+
+      return redirect()->route('ninjas.index')->with('success', 'Listing Created!');
+    }
+
+    public function show(Ninja $ninja) {
+      $ninja->load('dojo');
+      return view('ninjas.show', ['ninja' => $ninja]);
     }
 
     public function destroy(Ninja $ninja) {
-      // --> /ninjas/{id} (DELETE)
+      // delete associated image from storage if exists
+      if ($ninja->image && Storage::disk('public')->exists($ninja->image)) {
+          Storage::disk('public')->delete($ninja->image);
+      }
       $ninja->delete();
 
-      return redirect()->route('ninjas.index')->with('success', 'Ninja Deleted!');
+      return redirect()->route('ninjas.index')->with('success', 'Listing Deleted!');
     }
-
-    // edit() and update() for edit view and update requests
-    // we won't be using these routes
 }
