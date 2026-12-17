@@ -1,0 +1,36 @@
+# Business rules of the Campus Canteen knowledge-based system.
+# Syntax:  [RuleName: (body triple patterns) builtin(...) -> (head triple patterns)]
+# ":" is the canteen ontology namespace, ?x are variables. The rules run on top of the ontology axioms,
+# so e.g. "?i rdf:type :AvailableItem" also makes ?i an :Item through the class hierarchy.
+
+# An item is available when a canteen offers it and at least one unit is on the shelf.
+[Available: (?c :offers ?i) (?i :stockQuantity ?q) greaterThan(?q 0)
+    -> (?i :inStock ?c) (?i rdf:type :AvailableItem)]
+
+# An item with no units left is sold out.
+[SoldOut: (?i :stockQuantity ?q) lessThanOrEqual(?q 0)
+    -> (?i rdf:type :SoldOutItem)]
+
+# An available item with fewer than 5 units left is running low.
+[LowStock: (?i rdf:type :AvailableItem) (?i :stockQuantity ?q) lessThan(?q 5)
+    -> (?i rdf:type :LowStockItem)]
+
+# A student can afford an item when the wallet holds at least the price of one unit.
+[CanAfford: (?s rdf:type :Student) (?s :hasMoney ?m) (?m :amount ?balance) (?i rdf:type :Item) (?i :itemPrice ?price) greaterThanOrEqual(?balance ?price)
+    -> (?s :canAfford ?i)]
+
+# A student can order an item when they can afford it and it is available.
+[CanOrder: (?s :canAfford ?i) (?i rdf:type :AvailableItem)
+    -> (?s :canOrder ?i)]
+
+# Every item on a receipt counts as ordered by the student the receipt was issued to.
+[OrderedFromReceipt: (?r :forStudent ?s) (?r :includesItem ?i)
+    -> (?s :orders ?i)]
+
+# A student who ordered something is an active customer.
+[ActiveCustomer: (?s :orders ?i)
+    -> (?s rdf:type :ActiveCustomer)]
+
+# An item that two different students ordered is popular.
+[Popular: (?a :orders ?i) (?b :orders ?i) notEqual(?a ?b)
+    -> (?i rdf:type :PopularItem)]

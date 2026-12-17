@@ -1,18 +1,24 @@
 <?php
 
+use App\Http\Controllers\AdvisorController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\OntologyController;
+use App\Http\Controllers\OrdersController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\NinjaController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::post('/acting-as', [HomeController::class, 'actingAs'])->name('acting-as');
 
-Route::get('/ninjas', [NinjaController::class, 'index'])->name('ninjas.index');
+Route::get('/menu', [MenuController::class, 'index'])->name('menu');
+Route::post('/menu/order', [MenuController::class, 'order'])->name('order');
+Route::get('/advisor', [AdvisorController::class, 'index'])->name('advisor');
 
-Route::get('/ninjas/create', [NinjaController::class, 'create'])->name('ninjas.create');
+Route::get('/ontology', [OntologyController::class, 'index'])->name('ontology');
+Route::get('/ontology/{name}', [OntologyController::class, 'show'])->name('ontology.show');
 
-Route::get('/ninjas/{ninja}', [NinjaController::class, 'show'])->name('ninjas.show');
-
-Route::post('/ninjas', [NinjaController::class, 'store'])->name('ninjas.store');
-
-Route::delete('/ninjas/{ninja}', [NinjaController::class, 'destroy'])->name('ninjas.destroy');
+Route::get('/orders', [OrdersController::class, 'index'])->name('orders');
+Route::get('/manage', [OrdersController::class, 'manage'])->name('manage');
+Route::post('/manage/top-up', [OrdersController::class, 'topUp'])->name('manage.top-up');
+Route::post('/manage/restock', [OrdersController::class, 'restock'])->name('manage.restock');
+Route::post('/manage/reset', [OrdersController::class, 'reset'])->name('manage.reset');

@@ -14,5 +14,8 @@ return Application::configure(basePath: dirname(__DIR__))
         //
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // A broken ontology or rule file gets a readable page instead of a stack trace.
+        $exceptions->render(function (App\Knowledge\KnowledgeException $e) {
+            return response()->view('knowledge-error', ['message' => $e->getMessage()], 500);
+        });
     })->create();

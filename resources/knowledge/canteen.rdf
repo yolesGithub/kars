@@ -1,0 +1,644 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="https://campus-canteen.example/ontology/"
+     xml:base="https://campus-canteen.example/ontology/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:canteen="https://campus-canteen.example/ontology#">
+    <owl:Ontology rdf:about="https://campus-canteen.example/ontology">
+        <rdfs:label>Campus Canteen ontology</rdfs:label>
+        <rdfs:comment>Knowledge base for the Campus Canteen knowledge-based system. Classes, properties, rules and sample data for a campus canteen: menu, stock, student wallets, orders and receipts.</rdfs:comment>
+    </owl:Ontology>
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <!-- https://campus-canteen.example/ontology#hasMoney -->
+
+    <owl:ObjectProperty rdf:about="https://campus-canteen.example/ontology#hasMoney">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Person"/>
+        <rdfs:range rdf:resource="https://campus-canteen.example/ontology#Money"/>
+        <rdfs:label>has money</rdfs:label>
+        <rdfs:comment>The wallet that belongs to a person.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- https://campus-canteen.example/ontology#inStock -->
+
+    <owl:ObjectProperty rdf:about="https://campus-canteen.example/ontology#inStock">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <rdfs:range rdf:resource="https://campus-canteen.example/ontology#Canteen"/>
+        <rdfs:label>in stock at</rdfs:label>
+        <rdfs:comment>Derived by rule: the canteen offers the item and stock quantity is above zero.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- https://campus-canteen.example/ontology#offers -->
+
+    <owl:ObjectProperty rdf:about="https://campus-canteen.example/ontology#offers">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Canteen"/>
+        <rdfs:range rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <rdfs:label>offers</rdfs:label>
+        <rdfs:comment>Menu: items that a canteen sells.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- https://campus-canteen.example/ontology#orders -->
+
+    <owl:ObjectProperty rdf:about="https://campus-canteen.example/ontology#orders">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <owl:inverseOf rdf:resource="https://campus-canteen.example/ontology#orderedBy"/>
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Student"/>
+        <rdfs:range rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <rdfs:label>orders</rdfs:label>
+        <rdfs:comment>A student has ordered an item (one fact per ordered item).</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- https://campus-canteen.example/ontology#orderedBy -->
+
+    <owl:ObjectProperty rdf:about="https://campus-canteen.example/ontology#orderedBy">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <rdfs:range rdf:resource="https://campus-canteen.example/ontology#Student"/>
+        <rdfs:label>ordered by</rdfs:label>
+        <rdfs:comment>Inverse of orders.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- https://campus-canteen.example/ontology#canAfford -->
+
+    <owl:ObjectProperty rdf:about="https://campus-canteen.example/ontology#canAfford">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Student"/>
+        <rdfs:range rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <rdfs:label>can afford</rdfs:label>
+        <rdfs:comment>Derived by rule: wallet amount is at least the item price.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- https://campus-canteen.example/ontology#canOrder -->
+
+    <owl:ObjectProperty rdf:about="https://campus-canteen.example/ontology#canOrder">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Student"/>
+        <rdfs:range rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <rdfs:label>can order</rdfs:label>
+        <rdfs:comment>Derived by rule: the student can afford the item and the item is available.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- https://campus-canteen.example/ontology#forStudent -->
+
+    <owl:ObjectProperty rdf:about="https://campus-canteen.example/ontology#forStudent">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Receipt"/>
+        <rdfs:range rdf:resource="https://campus-canteen.example/ontology#Student"/>
+        <rdfs:label>for student</rdfs:label>
+        <rdfs:comment>The student a receipt was issued to.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- https://campus-canteen.example/ontology#servedBy -->
+
+    <owl:ObjectProperty rdf:about="https://campus-canteen.example/ontology#servedBy">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Receipt"/>
+        <rdfs:range rdf:resource="https://campus-canteen.example/ontology#Staff"/>
+        <rdfs:label>served by</rdfs:label>
+        <rdfs:comment>The staff member who served the order.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <!-- https://campus-canteen.example/ontology#includesItem -->
+
+    <owl:ObjectProperty rdf:about="https://campus-canteen.example/ontology#includesItem">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Receipt"/>
+        <rdfs:range rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <rdfs:label>includes item</rdfs:label>
+        <rdfs:comment>An item that appears on the receipt.</rdfs:comment>
+    </owl:ObjectProperty>
+
+    <rdf:Description rdf:about="https://campus-canteen.example/ontology#hasMoney">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </rdf:Description>
+
+    <rdf:Description rdf:about="https://campus-canteen.example/ontology#forStudent">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </rdf:Description>
+
+    <rdf:Description rdf:about="https://campus-canteen.example/ontology#servedBy">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </rdf:Description>
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <!-- https://campus-canteen.example/ontology#ItemID -->
+
+    <owl:DatatypeProperty rdf:about="https://campus-canteen.example/ontology#ItemID">
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>item ID</rdfs:label>
+        <rdfs:comment>Unique code of a menu item.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <!-- https://campus-canteen.example/ontology#ReceiptID -->
+
+    <owl:DatatypeProperty rdf:about="https://campus-canteen.example/ontology#ReceiptID">
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Receipt"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>receipt ID</rdfs:label>
+        <rdfs:comment>Unique code of a receipt.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <!-- https://campus-canteen.example/ontology#StaffID -->
+
+    <owl:DatatypeProperty rdf:about="https://campus-canteen.example/ontology#StaffID">
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Staff"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <owl:propertyDisjointWith rdf:resource="https://campus-canteen.example/ontology#StudentID"/>
+        <rdfs:label>staff ID</rdfs:label>
+        <rdfs:comment>Staff number.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <!-- https://campus-canteen.example/ontology#StudentID -->
+
+    <owl:DatatypeProperty rdf:about="https://campus-canteen.example/ontology#StudentID">
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Student"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label>student ID</rdfs:label>
+        <rdfs:comment>Student number.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <!-- https://campus-canteen.example/ontology#itemPrice -->
+
+    <owl:DatatypeProperty rdf:about="https://campus-canteen.example/ontology#itemPrice">
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label>price (IDR)</rdfs:label>
+        <rdfs:comment>Price of one unit in Indonesian rupiah.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <!-- https://campus-canteen.example/ontology#stockQuantity -->
+
+    <owl:DatatypeProperty rdf:about="https://campus-canteen.example/ontology#stockQuantity">
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label>stock quantity</rdfs:label>
+        <rdfs:comment>Units that are currently on the shelf.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <!-- https://campus-canteen.example/ontology#amount -->
+
+    <owl:DatatypeProperty rdf:about="https://campus-canteen.example/ontology#amount">
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Money"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label>amount (IDR)</rdfs:label>
+        <rdfs:comment>Balance of a wallet in Indonesian rupiah.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <!-- https://campus-canteen.example/ontology#totalAmount -->
+
+    <owl:DatatypeProperty rdf:about="https://campus-canteen.example/ontology#totalAmount">
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Receipt"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label>total amount (IDR)</rdfs:label>
+        <rdfs:comment>Total paid on a receipt.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <!-- https://campus-canteen.example/ontology#issuedAt -->
+
+    <owl:DatatypeProperty rdf:about="https://campus-canteen.example/ontology#issuedAt">
+        <rdfs:domain rdf:resource="https://campus-canteen.example/ontology#Receipt"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#dateTime"/>
+        <rdfs:label>issued at</rdfs:label>
+        <rdfs:comment>When the receipt was issued.</rdfs:comment>
+    </owl:DatatypeProperty>
+
+    <rdf:Description rdf:about="https://campus-canteen.example/ontology#ItemID">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </rdf:Description>
+
+    <rdf:Description rdf:about="https://campus-canteen.example/ontology#ReceiptID">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </rdf:Description>
+
+    <rdf:Description rdf:about="https://campus-canteen.example/ontology#StaffID">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </rdf:Description>
+
+    <rdf:Description rdf:about="https://campus-canteen.example/ontology#StudentID">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </rdf:Description>
+
+    <rdf:Description rdf:about="https://campus-canteen.example/ontology#itemPrice">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </rdf:Description>
+
+    <rdf:Description rdf:about="https://campus-canteen.example/ontology#stockQuantity">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </rdf:Description>
+
+    <rdf:Description rdf:about="https://campus-canteen.example/ontology#amount">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </rdf:Description>
+
+    <rdf:Description rdf:about="https://campus-canteen.example/ontology#totalAmount">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </rdf:Description>
+
+    <rdf:Description rdf:about="https://campus-canteen.example/ontology#issuedAt">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+    </rdf:Description>
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <!-- https://campus-canteen.example/ontology#Canteen -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#Canteen">
+        <rdfs:label>Canteen</rdfs:label>
+        <rdfs:comment>A place on campus that sells food and drinks.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#Item -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#Item">
+        <rdfs:label>Item</rdfs:label>
+        <rdfs:comment>Anything on the menu.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#Food -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#Food">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <rdfs:label>Food</rdfs:label>
+        <rdfs:comment>Solid menu items.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#Drink -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#Drink">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <owl:disjointWith rdf:resource="https://campus-canteen.example/ontology#Food"/>
+        <rdfs:label>Drink</rdfs:label>
+        <rdfs:comment>Beverages.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#NoodleDish -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#NoodleDish">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#Food"/>
+        <rdfs:label>Noodle dish</rdfs:label>
+        <rdfs:comment>Dishes based on noodles.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#RiceDish -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#RiceDish">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#Food"/>
+        <rdfs:label>Rice dish</rdfs:label>
+        <rdfs:comment>Dishes based on rice.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#Snack -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#Snack">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#Food"/>
+        <rdfs:label>Snack</rdfs:label>
+        <rdfs:comment>Small food items.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#Juice -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#Juice">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#Drink"/>
+        <rdfs:label>Juice</rdfs:label>
+        <rdfs:comment>Fruit juices.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#Shake -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#Shake">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#Drink"/>
+        <rdfs:label>Shake</rdfs:label>
+        <rdfs:comment>Blended milk drinks.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#SportsDrink -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#SportsDrink">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#Drink"/>
+        <rdfs:label>Sports drink</rdfs:label>
+        <rdfs:comment>Isotonic drinks.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#AvailableItem -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#AvailableItem">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <owl:disjointWith rdf:resource="https://campus-canteen.example/ontology#SoldOutItem"/>
+        <rdfs:label>Available item</rdfs:label>
+        <rdfs:comment>Inferred by rule: the item has at least one unit in stock.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#LowStockItem -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#LowStockItem">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#AvailableItem"/>
+        <rdfs:label>Low stock item</rdfs:label>
+        <rdfs:comment>Inferred by rule: fewer than 5 units left.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#SoldOutItem -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#SoldOutItem">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <rdfs:label>Sold-out item</rdfs:label>
+        <rdfs:comment>Inferred by rule: no units left.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#PopularItem -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#PopularItem">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#Item"/>
+        <rdfs:label>Popular item</rdfs:label>
+        <rdfs:comment>Inferred by rule: ordered by two different students.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#Money -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#Money">
+        <rdfs:label>Money</rdfs:label>
+        <rdfs:comment>A wallet that holds an amount of money.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#Person -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#Person">
+        <rdfs:label>Person</rdfs:label>
+        <rdfs:comment>A person on campus.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#Student -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#Student">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#Person"/>
+        <owl:disjointWith rdf:resource="https://campus-canteen.example/ontology#Staff"/>
+        <rdfs:label>Student</rdfs:label>
+        <rdfs:comment>A student who buys from the canteen.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#Staff -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#Staff">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#Person"/>
+        <rdfs:label>Staff</rdfs:label>
+        <rdfs:comment>A canteen staff member.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#ActiveCustomer -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#ActiveCustomer">
+        <rdfs:subClassOf rdf:resource="https://campus-canteen.example/ontology#Student"/>
+        <rdfs:label>Active customer</rdfs:label>
+        <rdfs:comment>Inferred by rule: a student who has ordered at least one item.</rdfs:comment>
+    </owl:Class>
+
+    <!-- https://campus-canteen.example/ontology#Receipt -->
+
+    <owl:Class rdf:about="https://campus-canteen.example/ontology#Receipt">
+        <rdfs:label>Receipt</rdfs:label>
+        <rdfs:comment>Proof of an order.</rdfs:comment>
+    </owl:Class>
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <!-- https://campus-canteen.example/ontology#Es_Teh -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Es_Teh">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Juice"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:ItemID>D001</canteen:ItemID>
+        <canteen:itemPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12000</canteen:itemPrice>
+        <canteen:stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10</canteen:stockQuantity>
+        <rdfs:label>Es teh</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Sate_Ayam -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Sate_Ayam">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Snack"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:ItemID>F001</canteen:ItemID>
+        <canteen:itemPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16000</canteen:itemPrice>
+        <canteen:stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</canteen:stockQuantity>
+        <rdfs:label>Sate ayam</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Soto_Ayam -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Soto_Ayam">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#NoodleDish"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:ItemID>F002</canteen:ItemID>
+        <canteen:itemPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20000</canteen:itemPrice>
+        <canteen:stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</canteen:stockQuantity>
+        <rdfs:label>Soto ayam</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Mie_Ayam -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Mie_Ayam">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#NoodleDish"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:ItemID>F003</canteen:ItemID>
+        <canteen:itemPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20000</canteen:itemPrice>
+        <canteen:stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12</canteen:stockQuantity>
+        <rdfs:label>Mie ayam</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Es_Campur -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Es_Campur">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Shake"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:ItemID>D002</canteen:ItemID>
+        <canteen:itemPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15000</canteen:itemPrice>
+        <canteen:stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</canteen:stockQuantity>
+        <rdfs:label>Es campur</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Nasi_Rames -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Nasi_Rames">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#RiceDish"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:ItemID>F004</canteen:ItemID>
+        <canteen:itemPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">23000</canteen:itemPrice>
+        <canteen:stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15</canteen:stockQuantity>
+        <rdfs:label>Nasi rames</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Jus_Alpukat -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Jus_Alpukat">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Juice"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:ItemID>D003</canteen:ItemID>
+        <canteen:itemPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">12000</canteen:itemPrice>
+        <canteen:stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20</canteen:stockQuantity>
+        <rdfs:label>Jus alpukat</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Air_Mineral -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Air_Mineral">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#SportsDrink"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:ItemID>D004</canteen:ItemID>
+        <canteen:itemPrice rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">11000</canteen:itemPrice>
+        <canteen:stockQuantity rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</canteen:stockQuantity>
+        <rdfs:label>Air mineral</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Main_Canteen -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Main_Canteen">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Canteen"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:offers rdf:resource="https://campus-canteen.example/ontology#Es_Teh"/>
+        <canteen:offers rdf:resource="https://campus-canteen.example/ontology#Sate_Ayam"/>
+        <canteen:offers rdf:resource="https://campus-canteen.example/ontology#Soto_Ayam"/>
+        <canteen:offers rdf:resource="https://campus-canteen.example/ontology#Mie_Ayam"/>
+        <canteen:offers rdf:resource="https://campus-canteen.example/ontology#Es_Campur"/>
+        <canteen:offers rdf:resource="https://campus-canteen.example/ontology#Nasi_Rames"/>
+        <canteen:offers rdf:resource="https://campus-canteen.example/ontology#Jus_Alpukat"/>
+        <canteen:offers rdf:resource="https://campus-canteen.example/ontology#Air_Mineral"/>
+        <rdfs:label>Campus main canteen</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Sari -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Sari">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Student"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:StudentID>A001</canteen:StudentID>
+        <canteen:hasMoney rdf:resource="https://campus-canteen.example/ontology#Wallet_Sari"/>
+        <rdfs:label>Sari</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Wallet_Sari -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Wallet_Sari">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Money"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:amount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">50000</canteen:amount>
+        <rdfs:label>Sari's wallet</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Andi -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Andi">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Student"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:orders rdf:resource="https://campus-canteen.example/ontology#Jus_Alpukat"/>
+        <canteen:StudentID>A002</canteen:StudentID>
+        <canteen:hasMoney rdf:resource="https://campus-canteen.example/ontology#Wallet_Andi"/>
+        <rdfs:label>Andi</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Wallet_Andi -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Wallet_Andi">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Money"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:amount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">15000</canteen:amount>
+        <rdfs:label>Andi's wallet</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Budi -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Budi">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Student"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:StudentID>A003</canteen:StudentID>
+        <canteen:hasMoney rdf:resource="https://campus-canteen.example/ontology#Wallet_Budi"/>
+        <rdfs:label>Budi</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Wallet_Budi -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Wallet_Budi">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Money"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:amount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30000</canteen:amount>
+        <rdfs:label>Budi's wallet</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Citra -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Citra">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Student"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:StudentID>A004</canteen:StudentID>
+        <canteen:hasMoney rdf:resource="https://campus-canteen.example/ontology#Wallet_Citra"/>
+        <rdfs:label>Citra</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Wallet_Citra -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Wallet_Citra">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Money"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:amount rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8000</canteen:amount>
+        <rdfs:label>Citra's wallet</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Hendra -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Hendra">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Staff"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:StaffID>S001</canteen:StaffID>
+        <rdfs:label>Hendra</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Maya -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Maya">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Staff"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:StaffID>S002</canteen:StaffID>
+        <rdfs:label>Maya</rdfs:label>
+    </owl:NamedIndividual>
+
+    <!-- https://campus-canteen.example/ontology#Rudi -->
+
+    <owl:NamedIndividual rdf:about="https://campus-canteen.example/ontology#Rudi">
+        <rdf:type rdf:resource="https://campus-canteen.example/ontology#Staff"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#NamedIndividual"/>
+        <canteen:StaffID>S003</canteen:StaffID>
+        <rdfs:label>Rudi</rdfs:label>
+    </owl:NamedIndividual>
+
+</rdf:RDF>
